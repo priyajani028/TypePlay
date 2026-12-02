@@ -39,6 +39,7 @@ const PALETTES: GPalette[] = [
   P0,
   { ...P0, id: "country", name: "Country orchard", scene: false, paper: "#F3EDE1", text: "#1D1812", stem: "#4A3427", leaf: "#3F7A47", leaf2: "#4F8D56", vein: "#F3EDE1", b1: "#FBF4EC", accent: "#D9402F", line: "#2D241B" },
   { ...P0, id: "plum", name: "Plum dusk", scene: false, dark: true, paper: "#231822", text: "#F2E6DA", stem: "#B08A6A", leaf: "#8AAE84", leaf2: "#A2C29A", vein: "#231822", b1: "#F2D4E0", b2: "#F8EEF2", accent: "#B65E8C", line: "#E8D6C6" },
+  { ...P0, id: "quince", name: "Quince", scene: false, paper: "#F4EBCF", text: "#2A2412", stem: "#5B4630", leaf: "#6E8A3E", leaf2: "#86A04E", vein: "#F4EBCF", b1: "#FBF2E0", accent: "#E2B33A", line: "#3A2E1C" },
 ];
 
 const FOLIAGE = [

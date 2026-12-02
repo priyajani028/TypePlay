@@ -116,10 +116,10 @@ export interface GardenWorld {
 }
 
 export const MOTIONS = (w: GardenWorld): { id: Motion; name: string; note: string }[] => [
-  { id: "breathe", name: "Breathe", note: "A slow, steady sway" },
-  { id: "grow", name: "Grow & wither", note: "Blooms, then folds back" },
-  { id: "gust", name: "Gust", note: "Wind sweeps through" },
-  { id: "bloom", name: "Bloom", note: "Flowers open and close" },
+  { id: "breathe", name: "Lullaby", note: "A slow, steady sway" },
+  { id: "grow", name: "Rise & rest", note: "Grows in, then folds back to sleep" },
+  { id: "gust", name: "Zephyr", note: "A soft west wind passes through" },
+  { id: "bloom", name: "Daybreak", note: "Petals open with the light" },
   { id: "signature", name: w.signature.name, note: w.signature.note },
 ];
 

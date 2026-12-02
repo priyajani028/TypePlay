@@ -37,7 +37,7 @@ const PALETTES: GPalette[] = [
   {
     ...P0,
     id: "rose",
-    name: "Rose & cobalt",
+    name: "Ember & indigo",
     scene: false,
     paper: "#F1ECE3",
     text: "#111111",
@@ -58,7 +58,7 @@ const PALETTES: GPalette[] = [
   {
     ...P0,
     id: "noir",
-    name: "Rose noir",
+    name: "Midnight ember",
     scene: false,
     dark: true,
     paper: "#0B0B0B",
@@ -98,9 +98,11 @@ const PALETTES: GPalette[] = [
     line: "#6A5A44",
     accent: "#8E86B5",
   },
+  { ...P0, id: "saffron", name: "Saffron & moss", scene: false, paper: "#F3ECDD", text: "#1E2416", stem: "#2F4A2A", leaf: "#2F4A2A", leaf2: "#3C5C35", vein: "#F3ECDD", withered: "#8E8366", b1: "#E39A1C", b2: "#E39A1C", b3: "#F0BC4E", shade: "#C47F12", detail: "#FBE7B8", center: "#FBE7B8", line: "#2F4A2A", accent: "#E39A1C" },
+  { ...P0, id: "lavender", name: "Lavender field", scene: false, paper: "#EEEAF2", text: "#2A2340", stem: "#5F7350", leaf: "#7D8F68", leaf2: "#9AAA82", vein: "#EEEAF2", b1: "#9C86C9", b2: "#B9A6DE", b3: "#F2E6A8", shade: "#8571B3", detail: "#FFFFFF", center: "#E3C25A", line: "#463C5E", accent: "#C98FB8" },
 ];
 
-const isRose = (P: GPalette) => P.id === "rose" || P.id === "noir";
+const isRose = (P: GPalette) => P.id === "rose" || P.id === "noir" || P.id === "saffron";
 
 function bloomColors(P: GPalette, v: number): BloomColors {
   const petal = [P.b1, P.b2, P.b3, P.accent][v % 4];

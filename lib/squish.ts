@@ -98,6 +98,7 @@ export class SquishSim {
   w = 1;
   h = 1;
   insetLeft = 0;
+  insetRight = 0;
   grab: { letter: SoftLetter; dent: Dent; start: XY; last: XY; lastT: number; vel: XY } | null = null;
   pointer: XY | null = null;
   pointerVel: XY = [0, 0];
@@ -175,7 +176,7 @@ export class SquishSim {
   relayout(snap = false) {
     const live = this.typed();
     const lay = layoutLine(this.font, live.map((l) => l.char).join("") || "a");
-    const fit = fitLine(this.font, lay.width, this.w - this.insetLeft, this.h, { maxH: 0.36, maxW: 0.84, lift: 0.42 });
+    const fit = fitLine(this.font, lay.width, this.w - this.insetLeft - this.insetRight, this.h, { maxH: 0.36, maxW: 0.84, lift: 0.42 });
     fit.originX += this.insetLeft;
     this.targetSize = fit.size;
     this.targetOrigin = fit.originX;
@@ -430,7 +431,7 @@ export const SQUISH_PRESETS: { id: SquishPreset; name: string; note: string }[] 
   { id: "pull", name: "Pull", note: "Each letter gets stretched up" },
   { id: "poke", name: "Poke", note: "Prodded from the sides" },
   { id: "drop", name: "Drop", note: "Fall in, then flatten out" },
-  { id: "breathe", name: "Breathe", note: "A slow, soft inhale" },
+  { id: "breathe", name: "Hush", note: "A slow, soft inhale" },
 ];
 
 export interface SquishPosterSpec {

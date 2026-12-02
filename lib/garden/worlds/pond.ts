@@ -69,6 +69,7 @@ const PALETTES: GPalette[] = [
     line: "#A7CFC2",
     accent: "#9CC3F0",
   },
+  { ...P0, id: "celadon", name: "Celadon", scene: false, paper: "#E8EEE6", text: "#1C2B27", stem: "#4E7F6E", leaf: "#7FA898", leaf2: "#98BCAD", vein: "#E8EEE6", b1: "#F6F3EC", b2: "#E9C7CF", b3: "#E8C76A", shade: "#CFC6B8", line: "#2F5248", accent: "#8DB1D6" },
 ];
 
 const TILT = 0.4;

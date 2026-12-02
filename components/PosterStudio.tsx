@@ -199,7 +199,7 @@ export function PosterStudio({
         {scale > 0 && (
           <div className="poster__frame-wrap" style={{ width: W * scale }}>
             <div className="poster__frame-box" style={{ width: W * scale, height: H * scale }}>
-              <svg ref={svgRef} className="poster__frame" viewBox={`0 0 ${W} ${H}`} width={W * scale} height={H * scale} role="img" aria-label="Poster preview">
+              <svg ref={svgRef} className="poster__frame" viewBox={`0 0 ${W} ${H}`} width={W * scale} height={H * scale} role="img" aria-label="Studio preview">
                 <defs ref={defsRef} />
                 <rect ref={bgRef} width={W} height={H} />
                 <g ref={groupRef} />

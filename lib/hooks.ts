@@ -89,3 +89,43 @@ export function useReducedMotion() {
   }, []);
   return reduced;
 }
+
+/* ---------- Which side the controls sit on (shared by every instrument) ---------- */
+
+export type Side = "left" | "right";
+const sideListeners = new Set<() => void>();
+let side: Side = "left";
+let sideLoaded = false;
+
+function readSide() {
+  if (sideLoaded || typeof window === "undefined") return;
+  sideLoaded = true;
+  try {
+    const raw = localStorage.getItem("typeplay:side");
+    if (raw === '"right"') side = "right";
+  } catch {}
+  document.documentElement.dataset.side = side;
+}
+
+export function setSide(next: Side) {
+  side = next;
+  try {
+    localStorage.setItem("typeplay:side", JSON.stringify(next));
+  } catch {}
+  document.documentElement.dataset.side = next;
+  sideListeners.forEach((f) => f());
+}
+
+export function useSide(): Side {
+  return useSyncExternalStore(
+    (fn) => {
+      readSide();
+      sideListeners.add(fn);
+      return () => {
+        sideListeners.delete(fn);
+      };
+    },
+    () => (readSide(), side),
+    () => "left"
+  );
+}

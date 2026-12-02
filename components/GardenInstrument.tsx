@@ -8,7 +8,7 @@ import { paintFrame, rasterSky } from "@/lib/garden/canvas";
 import { GARDENS } from "@/lib/garden/registry";
 import type { Anchor } from "@/lib/garden/weave";
 import { buildFrame, freshState, MOTIONS, type Env, type GardenWorld, type GLetter, type GPalette, type GState, type Motion, type Placed } from "@/lib/garden/world";
-import { useFont, useFrame, usePersistent, useReducedMotion, useSize } from "@/lib/hooks";
+import { useFont, useFrame, usePersistent, useReducedMotion, useSize, useSide } from "@/lib/hooks";
 import { cmdsToD, type Scene, type Shape, type XY } from "@/lib/scene";
 import { resample } from "@/lib/stroke";
 import { PosterStudio, type Format } from "./PosterStudio";
@@ -180,7 +180,7 @@ function Garden({ world }: { world: GardenWorld }) {
         </GardenPlay>
       ) : (
         <PosterStudio
-          title="Poster"
+          title="Studio"
           ready={!!font}
           loop={loop}
           setLoop={setLoop}
@@ -249,6 +249,7 @@ function GardenPlay({
   const last = useRef<Scene | null>(null);
   const seeded = useRef(false);
   const [dockOpen, setDockOpen] = useState(true);
+  const side = useSide();
   const [drawn, setDrawn] = useState(false);
   const reduced = useReducedMotion();
   void rev;
@@ -267,7 +268,7 @@ function GardenPlay({
     const lay = layoutLine(font, lv.map((l) => l.ch).join("") || world.seedWord);
     const inset = dockInset(size.w, dockOpen);
     const fit = fitLine(font, lay.width, size.w - inset, size.h, { maxH: world.layout.maxH, maxW: world.layout.maxW });
-    fit.originX += inset;
+    fit.originX += side === "left" ? inset : 0;
     lv.forEach((l, i) => {
       l.tx = lay.xs[i];
       if (snap) l.x = l.tx;
@@ -348,7 +349,7 @@ function GardenPlay({
   useEffect(() => {
     relayout();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dockOpen]);
+  }, [dockOpen, side]);
 
 
   useFrame((_, dt) => {

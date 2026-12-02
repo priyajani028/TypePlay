@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CATALOG } from "@/lib/catalog";
+import { setSide, useSide } from "@/lib/hooks";
 import { Segmented } from "./ui";
 
 export type Mode = "play" | "canvas" | "poster";
@@ -17,7 +18,7 @@ export function themeVars(p: { bg: string; ink: string; accent: string; accent2:
   };
 }
 
-const MODE_LABEL: Record<Mode, string> = { play: "Play", canvas: "Canvas", poster: "Poster" };
+const MODE_LABEL: Record<Mode, string> = { play: "Play", canvas: "Draw", poster: "Studio" };
 
 export function TopBar({
   current,
@@ -38,9 +39,12 @@ export function TopBar({
         </Link>
         <WorldMenu current={current} />
       </div>
-      {mode && onMode && modes.length > 1 && (
-        <Segmented label="Mode" value={mode} onChange={onMode} options={modes.map((m) => ({ id: m, label: MODE_LABEL[m] }))} />
-      )}
+      <div className="topbar__right">
+        <SideSwitch />
+        {mode && onMode && modes.length > 1 && (
+          <Segmented label="Mode" value={mode} onChange={onMode} options={modes.map((m) => ({ id: m, label: MODE_LABEL[m] }))} />
+        )}
+      </div>
     </header>
   );
 }
@@ -134,12 +138,52 @@ export function useDrawing(onStroke: (pts: [number, number][]) => void, enabled:
   return { handlers, current: pts };
 }
 
+/** Moves the control panel between the left and right edge. Remembered across visits. */
+function SideSwitch() {
+  const side = useSide();
+  const next = side === "left" ? "right" : "left";
+  return (
+    <button
+      type="button"
+      className="pill sideswitch"
+      aria-label={`Move controls to the ${next}`}
+      title={`Move controls to the ${next}`}
+      onClick={() => setSide(next)}
+    >
+      <svg viewBox="0 0 20 14" aria-hidden>
+        <rect x="0.75" y="0.75" width="18.5" height="12.5" rx="3" />
+        <rect className="sideswitch__panel" x={side === "left" ? 2.5 : 12.5} y="2.5" width="5" height="9" rx="1.5" />
+      </svg>
+    </button>
+  );
+}
+
+/** Keys we draw as small keycaps in front of their lowercase hint. */
+const KEYCAPS: [RegExp, string, string][] = [
+  [/^backspace\s+/, "⌫", "Backspace"],
+  [/^space\s+/, "␣", "Space"],
+  [/^enter\s+/, "↵", "Enter"],
+  [/^type\s+/, "Aa", "Type"],
+  [/^draw\s+/, "✎", "Draw"],
+  [/^drag\s+/, "⇲", "Drag"],
+];
+
 export function Hints({ items }: { items: string[] }) {
   return (
     <ul className="hints" aria-label="Keyboard">
-      {items.map((h) => (
-        <li key={h}>{h}</li>
-      ))}
+      {items.map((h) => {
+        const k = KEYCAPS.find(([re]) => re.test(h));
+        return (
+          <li key={h}>
+            {k && (
+              <kbd className="keycap" aria-label={k[2]} title={k[2]}>
+                {k[1]}
+              </kbd>
+            )}
+            <span>{k && k[1] !== "Aa" && k[1] !== "✎" && k[1] !== "⇲" ? h.replace(k[0], "") : h}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -147,6 +191,11 @@ export function Hints({ items }: { items: string[] }) {
 /** Horizontal room the open dock takes on wide screens, so the letters centre beside it. */
 export function dockInset(w: number, open: boolean) {
   return open && w >= 1000 ? 332 : 0;
+}
+
+/** How far to shift the letters right: only when the dock sits on the left. */
+export function dockShift(w: number, open: boolean, side: "left" | "right") {
+  return side === "left" ? dockInset(w, open) : 0;
 }
 
 export function Dock({ title, children, open, onToggle }: { title: string; children: ReactNode; open: boolean; onToggle: () => void }) {

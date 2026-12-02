@@ -73,6 +73,7 @@ const PALETTES: GPalette[] = [
     center: "#F0CB62",
     accent: "#9EC1F0",
   },
+  { ...P0, id: "chanterelle", name: "Chanterelle", scene: false, paper: "#F4EBD6", text: "#2B2117", stem: "#556B3A", leaf: "#6F8648", leaf2: "#879D5C", vein: "#F4EBD6", b1: "#E59A2F", b2: "#F6E7C4", b3: "#C9692A", shade: "#C47E22", line: "#3A2C1C", accent: "#C9692A" },
 ];
 
 const shroom = (P: GPalette, kind: number): ShroomColors =>

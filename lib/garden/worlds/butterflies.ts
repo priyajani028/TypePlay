@@ -37,6 +37,7 @@ const PALETTES: GPalette[] = [
   P0,
   { ...P0, id: "specimen", name: "Specimen box", scene: false, paper: "#EFE7D8", text: "#2B241D", stem: "#6B5E45", leaf: "#8C8060", leaf2: "#A69A78", vein: "#EFE7D8", line: "#2B241D" },
   { ...P0, id: "pastel", name: "Pastel cobalt", scene: false, paper: "#F3EEE6", text: "#1B2A6B", stem: "#2C46B5", leaf: "#2C46B5", leaf2: "#3D57C4", vein: "#F3EEE6", b1: "#F2B6C6", b2: "#F2B6C6", line: "#1B2A6B" },
+  { ...P0, id: "monarch", name: "Monarch", scene: false, paper: "#F5EDE0", text: "#1E1A16", stem: "#4D5E3A", leaf: "#6E7F4F", leaf2: "#879866", vein: "#F5EDE0", b1: "#E07B24", b2: "#E07B24", line: "#1E1A16" },
 ];
 
 function wingsFor(i: number, P: GPalette): { c: WingColors; shape: 0 | 1 | 2 } {

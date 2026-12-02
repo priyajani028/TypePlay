@@ -5,7 +5,7 @@ import { makeEase, type Curve } from "@/lib/bezier";
 import { BEHAVIORS, cosmicPosterShapes, cosmicProgress, cosmicShapes, starfield, type Behavior, type CosmicLetter } from "@/lib/cosmic";
 import { exportPNG, exportSVG, slug } from "@/lib/export";
 import { fitLine, getGlyph, layoutLine, type LoadedFont } from "@/lib/fonts";
-import { useFont, useFrame, usePersistent, useReducedMotion, useSize } from "@/lib/hooks";
+import { useFont, useFrame, usePersistent, useReducedMotion, useSize, useSide } from "@/lib/hooks";
 import { getPalette, type Palette } from "@/lib/palettes";
 import { hash, shapesMarkup, type Scene, type XY } from "@/lib/scene";
 import { outlineToGlyph, previewD, resample, strokeOutline } from "@/lib/stroke";
@@ -86,7 +86,7 @@ export function CosmicApp() {
         </CosmicPlay>
       ) : (
         <PosterStudio
-          title="Poster"
+          title="Studio"
           ready={!!font}
           loop={loop}
           setLoop={setLoop}
@@ -183,6 +183,7 @@ function CosmicPlay({
   const pointer = useRef<XY | null>(null);
   const last = useRef<Scene | null>(null);
   const [dockOpen, setDockOpen] = useState(true);
+  const side = useSide();
   const [drawn, setDrawn] = useState(false);
   const reduced = useReducedMotion();
   const seeded = useRef(false);
@@ -200,7 +201,7 @@ function CosmicPlay({
     const lay = layoutLine(font, lv.map((p) => p.char).join("") || "stars");
     const inset = dockInset(size.w, dockOpen);
     const fit = fitLine(font, lay.width, size.w - inset, size.h, { maxH: 0.3, maxW: 0.78, lift: 0.4 });
-    fit.originX += inset;
+    fit.originX += side === "left" ? inset : 0;
     lv.forEach((p, i) => {
       p.tx = lay.xs[i];
       if (snap) p.x = p.tx;
@@ -265,7 +266,7 @@ function CosmicPlay({
   useEffect(() => {
     relayout();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dockOpen]);
+  }, [dockOpen, side]);
 
   useFrame((_, dt) => {
     clock.current += dt;

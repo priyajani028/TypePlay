@@ -35,6 +35,7 @@ const PALETTES: GPalette[] = [
   P0,
   { ...P0, id: "gold", name: "Gold leaf", scene: false, paper: "#0A0A0A", text: "#E9D9A6", stem: "#C8A64E", leaf: "#C8A64E", leaf2: "#D9B862", vein: "#0A0A0A", b1: "#F4EEE0", b2: "#F4EEE0", shade: "#D8CFBC", line: "#C8A64E", glow: "#F3D98A" },
   { ...P0, id: "indigo", name: "Indigo hour", scene: false, paper: "#141B3A", text: "#E8E2F4", stem: "#7D8BD8", leaf: "#6A79CC", leaf2: "#8592E0", vein: "#141B3A", b1: "#F6F1FA", b2: "#E8D8F2", shade: "#D7CDE6", line: "#9CA8EA", glow: "#E9E2FF" },
+  { ...P0, id: "aurora-night", name: "Aurora", scene: false, paper: "#0B1A1A", text: "#DFF5EC", stem: "#4FA88A", leaf: "#3F8F77", leaf2: "#58A98E", vein: "#0B1A1A", b1: "#E8FFF6", b2: "#BDF2E0", shade: "#A7DCCB", line: "#7FD3B4", glow: "#C9FFE9" },
 ];
 
 const bc = (P: GPalette, petal: string): BloomColors => ({ petal, shade: P.shade, detail: P.detail, center: P.center, line: P.line });

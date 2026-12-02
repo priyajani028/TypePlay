@@ -26,7 +26,7 @@ export interface Life {
   w: number;
   /** sideways sway at the tip, px */
   sway: number;
-  /** 0..1 how open blooms are (motion "Bloom" drives this) */
+  /** 0..1 how open blooms are (the "Daybreak" motion drives this) */
   open: number;
 }
 

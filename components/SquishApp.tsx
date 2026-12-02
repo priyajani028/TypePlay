@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { exportPNG, exportSVG, slug } from "@/lib/export";
 import type { LoadedFont } from "@/lib/fonts";
-import { useFont, useFrame, usePersistent, useSize } from "@/lib/hooks";
+import { useFont, useFrame, usePersistent, useSize, useSide } from "@/lib/hooks";
 import { getPalette, type Palette } from "@/lib/palettes";
 import { shapesMarkup, type Scene, type XY } from "@/lib/scene";
 import { getMaterial, MATERIALS, SQUISH_PRESETS, squishPosterShapes, SquishSim, type SquishPreset } from "@/lib/squish";
@@ -56,7 +56,7 @@ export function SquishApp() {
         </SquishPlay>
       ) : (
         <PosterStudio
-          title="Poster"
+          title="Studio"
           ready={!!font}
           loop={loop}
           setLoop={setLoop}
@@ -130,6 +130,7 @@ function SquishPlay({
   const clock = useRef(0);
   const last = useRef<Scene | null>(null);
   const [dockOpen, setDockOpen] = useState(true);
+  const side = useSide();
   useEffect(() => {
     if (window.innerWidth < 860) setDockOpen(false);
   }, []);
@@ -139,7 +140,8 @@ function SquishPlay({
     if (!font) return;
     if (!sim.current) {
       sim.current = new SquishSim(font);
-      sim.current.insetLeft = dockInset(size.w, true);
+      if (side === "left") sim.current.insetLeft = dockInset(size.w, true);
+      else sim.current.insetRight = dockInset(size.w, true);
       if (size.w) sim.current.resize(size.w, size.h);
       if (!canvas) Array.from("squish").forEach((c, i) => setTimeout(() => sim.current?.add(c, clock.current), 120 + i * 90));
     } else {
@@ -150,9 +152,10 @@ function SquishPlay({
   useEffect(() => {
     const sm = sim.current;
     if (!sm || !size.w) return;
-    sm.insetLeft = dockInset(size.w, dockOpen);
+    sm.insetLeft = side === "left" ? dockInset(size.w, dockOpen) : 0;
+    sm.insetRight = side === "right" ? dockInset(size.w, dockOpen) : 0;
     sm.resize(size.w, size.h);
-  }, [size.w, size.h, dockOpen]);
+  }, [size.w, size.h, dockOpen, side]);
 
   useEffect(() => {
     if (sim.current) sim.current.material = getMaterial(materialId);

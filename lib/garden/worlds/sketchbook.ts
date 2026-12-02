@@ -38,6 +38,7 @@ const PALETTES: GPalette[] = [
   { ...BASE, id: "sepia", name: "Sepia ink", paper: "#EFE2C8", text: "#2A1D12", stem: "#3B2616", vein: "#3B2616", detail: "#3B2616", line: "#3B2616", leaf: "#EFE2C8", leaf2: "#EFE2C8", b1: "#EFE2C8", b2: "#EFE2C8", b3: "#EFE2C8", shade: "#E1D0AE", center: "#E1D0AE", accent: "#3B2616" },
   { ...BASE, id: "watercolour", name: "Watercolour study", paper: "#F5EFE2", text: "#3A3026", stem: "#5D7348", leaf: "#B7C79A", leaf2: "#CBD7B0", vein: "#4A5A3A", detail: "#4A3F33", line: "#4A3F33", b1: "#E7B7C0", b2: "#C9B7DE", b3: "#F0D49A", shade: "#D7A2AE", center: "#E5C26A", accent: "#4A3F33" },
   { ...BASE, id: "cyanotype", name: "Cyanotype", scene: false, dark: true, paper: "#1F4E8C", text: "#F2F5FB", stem: "#F2F5FB", leaf: "#1F4E8C", leaf2: "#1F4E8C", vein: "#F2F5FB", detail: "#F2F5FB", line: "#F2F5FB", b1: "#1F4E8C", b2: "#1F4E8C", b3: "#1F4E8C", shade: "#2A5D9E", center: "#2A5D9E", accent: "#F2F5FB", withered: "#8AA3C9" },
+  { ...BASE, id: "sanguine", name: "Red chalk", paper: "#F2E6D6", text: "#5A2416", stem: "#8A3A24", vein: "#8A3A24", detail: "#8A3A24", line: "#8A3A24", leaf: "#F2E6D6", leaf2: "#F2E6D6", b1: "#F2E6D6", b2: "#F2E6D6", b3: "#F2E6D6", shade: "#E6D2BC", center: "#E6D2BC", accent: "#8A3A24" },
 ];
 
 function kit(P: GPalette): Kit {

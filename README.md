@@ -7,7 +7,7 @@ Type toys for graphic and motion designers: two instruments and seven illustrate
 
 Each instrument has three modes:
 
-| Play | Canvas | Poster |
+| Play | Draw | Studio |
 | --- | --- | --- |
 | Type, then play with the letters live | Draw anything; your strokes get the same treatment as letters | A fixed frame that loops exactly |
 | Palette swatches, typeface menu, custom font upload | Brush size; Backspace removes the last stroke | Motion presets, palette, typeface, format (1:1, 4:5, 9:16, 16:9), loop length, fps |
@@ -15,7 +15,7 @@ Each instrument has three modes:
 
 ### Gardens (`/garden/<world>`)
 
-Seven illustrated worlds that grow around your letters. They work like the instruments: **Play** (type), **Canvas** (draw a line and it grows into that world's vine, with leaves and blooms along it) and **Poster** (a seamless loop with MP4, PNG-frame, PNG and SVG export). Each garden has painted and plain palettes, a typeface menu, Energy and Lushness sliders, and five motions: **Breathe**, **Grow & wither**, **Gust**, **Bloom** and the world's own signature motion.
+Seven illustrated worlds that grow around your letters. They work like the instruments: **Play** (type), **Draw** (draw a line and it grows into that world's vine, with leaves and blooms along it) and **Studio** (a seamless loop with MP4, PNG-frame, PNG and SVG export). Each garden has painted and plain palettes, a typeface menu, Energy and Lushness sliders, and five motions: **Lullaby**, **Rise & rest**, **Zephyr**, **Daybreak** and the world's own signature motion.
 
 The look is hand-made: vines weave over and under the letters, and every bloom and leaf carries drawn line work. Watercolour fills get pigment edges and granulation, backdrops are painted through an SVG watercolour filter, and there's paper grain on everything. Live view and PNG/MP4 export render on canvas for speed; SVG export keeps the full SVG filters.
 
@@ -55,7 +55,7 @@ On phones, tap the stage to bring up the keyboard.
 
 - Fonts are parsed with `opentype.js`, so every letter is a real vector outline. Exported SVGs contain outlined paths, so there are no font dependencies.
 - Both tools produce a list of path shapes per frame (`lib/scene.ts`). The same shapes render to the live SVG, to the canvas for PNG/video, and to the SVG export, so what you see is what you export.
-- Poster scenes are pure functions of time (`cosmicPosterShapes`, `squishPosterShapes`), which is why loops are seamless and exports are frame-exact.
+- Studio scenes are pure functions of time (`cosmicPosterShapes`, `squishPosterShapes`), which is why loops are seamless and exports are frame-exact.
 - MP4 export uses WebCodecs + `mp4-muxer` (Chrome, Edge, Safari 16.4+). Browsers without it fall back to a real-time WebM recording.
 - Custom fonts: `.ttf`, `.otf` and `.woff` (WOFF2 isn't supported by the parser).
 
@@ -68,8 +68,8 @@ components/
   CosmicApp.tsx      Cosmic Ease (play + poster)
   SquishApp.tsx      Squishy Type (play + poster)
   CurveEditor.tsx    draggable cubic-bezier editor + code snippets
-  PosterStudio.tsx   poster sidebar, frame, transport, exports
-  GardenInstrument.tsx  Play / Canvas / Poster for all seven gardens
+  PosterStudio.tsx   Studio sidebar, frame, transport, exports
+  GardenInstrument.tsx  Play / Draw / Studio for all seven gardens
   Shell.tsx          top bar, world menu, dock, hints, caret, keyboard + drawing capture
   ui.tsx             pills, swatches, palette cards, font menu, sliders
 lib/
@@ -80,7 +80,7 @@ lib/
   scene.ts           shapes → SVG / canvas
   export.ts          PNG, SVG, MP4/WebM, PNG-sequence zip
   palettes.ts        the 11 palettes
-  stroke.ts          freehand strokes → shapes (Canvas mode)
+  stroke.ts          freehand strokes → shapes (Draw mode)
   catalog.ts         every page, for menus and the home page
   garden/core.ts     seeded randomness and geometry
   garden/brush.ts    the hand-drawn kit: vines, tendrils, leaves, roses, daisies, thistles, toadstools, lilies, butterflies…
@@ -89,7 +89,7 @@ lib/
   garden/paint.ts    layers and the SVG watercolour / ink / paper filters
   garden/canvas.ts   fast canvas painter (pigment edges, granulation, baked backdrop)
   garden/worlds/*    one file per garden
-public/fonts/        Fraunces, Bricolage Grotesque, Instrument Serif, Caveat (SIL OFL)
+public/fonts/        Fraunces, Bricolage Grotesque, Instrument Serif, Caveat, Syne, Young Serif, Unbounded, Pinyon Script (SIL OFL)
 public/previews/     garden thumbnails for the home page
 ```
 
@@ -101,3 +101,9 @@ public/previews/     garden thumbnails for the home page
 - **Built-in fonts:** add a `.woff` to `public/fonts` and an entry to `BUILTIN_FONTS` in `lib/fonts.ts`.
 
 - **Gardens:** each world in `lib/garden/worlds/` is one object with palettes, a `kit` (stem, leaf and bloom drawing), a painted `backdrop`, an optional `letter` (what grows around each letter), `extras` (creatures, moon, falling things) and `onSpace` / `onBackspace` / `onEnter`. Register new worlds in `lib/garden/registry.ts` and `lib/catalog.ts`.
+
+### Controls on either side
+
+The small panel icon in the top bar moves the controls (the dock in Play and Draw, the sidebar in Studio) between the left and right edge. The choice is remembered in the browser. Left is the default.
+
+Hints along the bottom show small keycaps (␣ space, ⌫ backspace, ↵ enter) in front of each lowercase hint.

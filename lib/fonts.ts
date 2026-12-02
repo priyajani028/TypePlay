@@ -44,6 +44,10 @@ export const BUILTIN_FONTS: FontEntry[] = [
   { id: "bricolage", name: "Bricolage", url: "/fonts/bricolage-800.woff" },
   { id: "instrument", name: "Instrument Serif", url: "/fonts/instrument-serif-400.woff" },
   { id: "caveat", name: "Caveat", url: "/fonts/caveat-600.woff" },
+  { id: "syne", name: "Syne ExtraBold", url: "/fonts/syne-800.woff" },
+  { id: "young", name: "Young Serif", url: "/fonts/young-serif-400.woff" },
+  { id: "unbounded", name: "Unbounded", url: "/fonts/unbounded-700.woff" },
+  { id: "pinyon", name: "Pinyon Script", url: "/fonts/pinyon-script-400.woff" },
 ];
 
 const loaded = new Map<string, Promise<LoadedFont>>();
